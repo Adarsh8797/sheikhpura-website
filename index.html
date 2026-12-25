@@ -1,36 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Apna Sheikhpura | Nature, Culture &amp; Local Life of Sheikhpura District</title>
+<title>Apna Sheikhpura | Nature, Culture &amp; Local Life</title>
 <meta name="description" content="Apna Sheikhpura — discover the natural beauty, culture, events and everyday life of Sheikhpura district, Bihar.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Hind:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" type="image/png" href="assets/images/logos/favicon.png">
-<meta name="google-site-verification" content="8NhWw-nSDUpgGcnCiPTF_bCsd_U0f7peVc3PjW99Moo" />
 </head>
 <body>
 
 <!-- ===== Announcement Ticker ===== -->
 <div class="ticker-bar" aria-label="Latest updates ticker">
   <div class="ticker-track" id="tickerTrack">
-    <a class="ticker-item" href="https://wa.me/919234727830?text=Hi%2C%20I%27d%20like%20to%20advertise%20my%20business" target="_blank" rel="noopener">📢 Want to advertise with us? Get in touch now</a>
+    <a class="ticker-item" href="https://wa.me/919234727830?text=Hi%2C%20I%27d%20like%20to%20advertise%20my%20business" target="_blank" rel="noopener">📢 Want to advertise with us? Contact now</a>
     <a class="ticker-item" href="https://wa.me/919234727830" target="_blank" rel="noopener">✆ Call / WhatsApp: +91 92347 27830</a>
     <a class="ticker-item" href="https://mail.google.com/mail/?view=cm&fs=1&to=apnasheikhpura50@gmail.com" target="_blank" rel="noopener">✉ Mail us: apnasheikhpura50@gmail.com</a>
-    <a class="ticker-item" href="https://www.instagram.com/apna_sheikhpura" target="_blank" rel="noopener">◎ Follow us on Instagram — @apna_sheikhpura</a>
-    <a class="ticker-item" href="https://www.facebook.com/share/1H6P6iEAvJ/" target="_blank" rel="noopener">📘 Follow us on Facebook</a>
-    <a class="ticker-item" href="https://www.instagram.com/channel/AbbxLFxYyrW107o8/" target="_blank" rel="noopener">👥 Join the Apna Sheikhpura community</a>
+    <a class="ticker-item" href="https://www.instagram.com/apna_sheikhpura" target="_blank" rel="noopener">◎ Follow us on Instagram @apna_sheikhpura</a>
   </div>
 </div>
 
 <!-- ===== Navbar ===== -->
 <header class="site-header" id="siteHeader">
   <nav class="navbar">
-    <a href="#home" class="brand">
+    <a href="index.html" class="brand">
       <img src="assets/images/logos/apna-sheikhpura-logo.png" alt="Apna Sheikhpura logo" class="brand-mark">
       <span class="brand-text">Apna <em>Sheikhpura</em></span>
     </a>
@@ -40,14 +38,17 @@
     </button>
 
     <ul class="nav-links" id="navLinks">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#posts">Recent Posts</a></li>
-      <li><a href="#about">About District</a></li>
-      <li><a href="gallery.html">Gallery</a></li>
-      <li><a href="partners.html">Partners</a></li>
-      <li><a href="puzzle.html">Play</a></li>
-      <li><a href="#contact" class="nav-cta">Advertise</a></li>
+      <li><a href="index.html" class="active" data-hi="होम" data-en="Home">होम</a></li>
+      <li><a href="index.html#about" data-hi="जिले के बारे में" data-en="About District">जिले के बारे में</a></li>
+      <li><a href="gallery.html" data-hi="गैलरी" data-en="Gallery">गैलरी</a></li>
+      <li><a href="tourism.html" data-hi="पर्यटन" data-en="Tourism">पर्यटन</a></li>
+      <li><a href="help-centre.html" data-hi="हेल्प सेंटर" data-en="Help Centre">हेल्प सेंटर</a></li>
+      <li><a href="partners.html" data-hi="पार्टनर्स" data-en="Partners">पार्टनर्स</a></li>
+      <li><a href="puzzle.html" data-hi="खेलें" data-en="Play">खेलें</a></li>
+      <li><a href="index.html#contact" class="nav-cta" data-hi="विज्ञापन" data-en="Advertise">विज्ञापन</a></li>
     </ul>
+
+    <button id="langSwitch" class="btn btn-ghost" aria-label="Switch language" style="padding: 0.4rem 0.8rem; border-radius: 8px; font-weight: 700; margin-left: 0.5rem;"><span id="langText">EN</span></button>
 
     <span class="scroll-progress" id="scrollProgress" aria-hidden="true"></span>
   </nav>
@@ -56,154 +57,193 @@
 <!-- ===== Hero ===== -->
 <section class="hero" id="home">
   <div class="hero-inner">
-    <p class="hero-eyebrow">Nature · Culture · Community</p>
-        <h1 class="hero-title">
-      शेखपुरा की खबर, संस्कृति,<br>
-      <span class="hero-title-accent">पर्यटन और पहचान।</span>
-    </h1>>
-        <p class="hero-sub">
-      खबर, संस्कृति, पर्यटन, त्योहार और स्थानीय पहचान — 
-      शेखपुरा की हर बात, एक ही जगह। अपना शेखपुरा।
+    <p class="hero-eyebrow" data-hi="प्रकृति · संस्कृति · समुदाय" data-en="Nature · Culture · Community">प्रकृति · संस्कृति · समुदाय</p>
+    <h1 class="hero-title"
+        data-hi="शेखपुरा की खबर, संस्कृति,<br><span class='hero-title-accent'>पर्यटन और पहचान।</span>"
+        data-en="Sheikhpura's News, Culture,<br><span class='hero-title-accent'>Tourism &amp; Identity.</span>">
+        शेखपुरा की खबर, संस्कृति,<br>
+        <span class="hero-title-accent">पर्यटन और पहचान।</span>
+    </h1>
+    <p class="hero-sub"
+       data-hi="खबर, संस्कृति, पर्यटन, त्योहार और स्थानीय पहचान — शेखपुरा की हर बात, एक ही जगह। अपना शेखपुरा।"
+       data-en="News, culture, tourism, festivals, and local identity — everything about Sheikhpura in one place. Apna Sheikhpura.">
+       खबर, संस्कृति, पर्यटन, त्योहार और स्थानीय पहचान — शेखपुरा की हर बात, एक ही जगह। अपना शेखपुरा।
     </p>
 
     <div class="hero-actions">
-      <a href="#posts" class="btn btn-primary">See Recent Posts</a>
-      <a href="https://www.instagram.com/apna_sheikhpura" target="_blank" rel="noopener" class="btn btn-ghost">
-        Follow us on Instagram
-      </a>
-    </div>
-  </div>
-
-  <div class="hero-scroll" aria-hidden="true">
-    <span>Scroll</span>
-    <span class="hero-scroll-arrow">↓</span>
-  </div>
-</section>
-
-<!-- ===== Recent Posts ===== -->
-<section id="posts" class="posts-section">
-  <div class="posts-inner">
-
-    <div class="posts-head reveal">
-      <p class="section-eyebrow">Seedha Instagram Se</p>
-      <h2 class="section-title">Recent Posts</h2>
-      <p class="section-sub">
-        Pichle kuch dinon mein humne kya share kiya — ek nazar mein dekh lo. Roz ke updates ke liye follow karte raho!
-      </p>
-    </div>
-
-    <!-- To update: replace the image + caption + href for any card below.
-         To add a new one, copy a whole <a class="post-card">...</a> block. -->
-    <div class="posts-grid">
-      <a class="post-card reveal reveal-delay-1" href="https://www.instagram.com/p/DdN2KNnEm8U/" target="_blank" rel="noopener">
-        <div class="post-thumb">
-          <img src="assets/images/posts/post-1.jpg" alt="Flood-affected villages in Ghat Kusumbha block, Sheikhpura">
-        </div>
-        <p class="post-caption">
-          सुबह का दृश्य — घाट कुसुम्भा प्रखंड, शेखपुरा जिला। बाढ़ के पानी से घिरे इस प्रखंड के प्रभावित गांवों की सुबह की यह तस्वीर। बाढ़ से जनजीवन प्रभावित है और ग्रामीणों के सामने कई चुनौतियां हैं।
-        </p>
-      </a>
-
-      <a class="post-card reveal reveal-delay-2" href="https://www.instagram.com/p/Db3UmyekjDz/" target="_blank" rel="noopener">
-        <div class="post-thumb">
-          <img src="assets/images/posts/post-2.jpg" alt="Somvar sandhya mahaaarti at Baba Kameshwar Nath Mandir, Sheikhpura">
-        </div>
-        <p class="post-caption">
-          सोमवार संध्या महाआरती — बाबा कामेश्वर नाथ मंदिर, शेखपुरा।
-        </p>
-      </a>
-
-      <a class="post-card reveal reveal-delay-3" href="https://www.instagram.com/p/DcuuLaFktB3/" target="_blank" rel="noopener">
-        <div class="post-thumb">
-          <img src="assets/images/posts/post-3.jpg" alt="Hilltop temple overlooking Sheikhpura town under a dramatic sky">
-        </div>
-        <p class="post-caption">
-          बादलों की छांव में शेखपुरा की पहाड़ी — प्रकृति और आस्था का अनोखा संगम।
-        </p>
-      </a>
-
-      <a class="post-card reveal reveal-delay-1" href="https://www.instagram.com/p/Db12mGKjO6V/" target="_blank" rel="noopener">
-        <div class="post-thumb">
-          <img src="assets/images/posts/post-4.jpg" alt="Aerial view of Sheikhpura's green fields and town under a blue sky">
-        </div>
-        <p class="post-caption">
-          शेखपुरा की हरी-भरी वादियां और खेतों की यह अनमोल छटा — अपने शहर की खूबसूरती।
-        </p>
-      </a>
-    </div>
-
-    <div class="posts-cta reveal">
-      <a href="https://www.instagram.com/apna_sheikhpura" target="_blank" rel="noopener" class="btn btn-ghost">
-        Saare Posts Instagram Pe Dekho
-      </a>
+      <a href="tourism.html" class="btn btn-primary" data-hi="पर्यटन देखें" data-en="Explore Tourism">पर्यटन देखें</a>
+      <a href="https://www.instagram.com/apna_sheikhpura" target="_blank" rel="noopener" class="btn btn-ghost" data-hi="इंस्टाग्राम पर फॉलो करें" data-en="Follow on Instagram">इंस्टाग्राम पर फॉलो करें</a>
     </div>
   </div>
 </section>
+
+<!-- ===== Tourism Preview Section ===== -->
+<section id="tourism-preview" class="tourism-section" style="padding: 6rem 1.5rem; background: var(--cream-soft);">
+  <div class="tourism-inner" style="max-width: 1080px; margin: 0 auto;">
+    <div class="tourism-head reveal" style="text-align: center; margin-bottom: 3rem;">
+      <p class="section-eyebrow" data-hi="शेखपुरा घूमें" data-en="Explore Sheikhpura">शेखपुरा घूमें</p>
+      <h2 class="section-title" data-hi="पर्यटक स्थल और छिपे रत्न" data-en="Tourist Places &amp; Hidden Gems">पर्यटक स्थल और छिपे रत्न</h2>
+      <p class="section-sub" style="margin: 0 auto;" data-hi="शेखपुरा के ऐतिहासिक स्थल, खूबसूरत पहाड़ियां और जिले की अनदेखी सुंदरता।" data-en="Historical sites, beautiful hills, and the undiscovered beauty of Sheikhpura district.">शेखपुरा के ऐतिहासिक स्थल, खूबसूरत पहाड़ियां और जिले की अनदेखी सुंदरता।</p>
+    </div>
+
+    <div class="tourism-preview-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+
+      <!-- Famous Places Card -->
+      <a href="tourism.html#famous" class="tourism-preview-card reveal" style="position: relative; border-radius: 20px; overflow: hidden; height: 250px; display: flex; align-items: flex-end; padding: 2rem 1.5rem; text-decoration: none; background: url('assets/images/tourism/girihinda-pahad.jpg') center/cover;">
+        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,28,39,0.9), transparent); z-index: 1;"></div>
+        <div style="position: relative; z-index: 2; color: white;">
+          <span style="background: var(--marigold); color: var(--indigo-deep); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; font-family: var(--font-mono); text-transform: uppercase;" data-hi="प्रसिद्ध पर्यटक स्थल" data-en="Famous Tourist Places">प्रसिद्ध पर्यटक स्थल</span>
+          <h3 style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; margin-top: 0.8rem;" data-hi="गिरिहिंडा, श्यामा सरोवर और बहुत कुछ" data-en="Girihinda, Shyama Sarowar &amp; More">गिरिहिंडा, श्यामा सरोवर और बहुत कुछ</h3>
+        </div>
+      </a>
+
+      <!-- Hidden Gems Card (Coming Soon style) -->
+      <a href="tourism.html#hidden" class="tourism-preview-card reveal reveal-delay-1" style="position: relative; border-radius: 20px; overflow: hidden; height: 250px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1.5rem; text-decoration: none; background: #fff; border: 2px dashed var(--border-line); text-align: center;">
+        <div style="font-size: 3rem; line-height: 1; margin-bottom: 0.8rem;">🧭</div>
+        <span style="background: rgba(76, 107, 79, 0.12); color: var(--leaf); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; font-family: var(--font-mono); text-transform: uppercase;" data-hi="छिपे रत्न 💎" data-en="Hidden Gems 💎">छिपे रत्न 💎</span>
+        <h3 style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; margin-top: 0.8rem; color: var(--indigo);" data-hi="जल्द आ रहे हैं — एक्सप्लोरिंग जारी" data-en="Coming Soon — Under Exploration">जल्द आ रहे हैं — एक्सप्लोरिंग जारी</h3>
+      </a>
+
+    </div><!-- /.tourism-preview-grid -->
+
+    <div style="text-align: center;">
+      <a href="tourism.html" class="btn btn-primary" data-hi="सभी जगहें देखें →" data-en="Explore All Places →">सभी जगहें देखें →</a>
+    </div>
+  </div><!-- /.tourism-inner -->
+</section>
+
+<!-- ===== Gallery Preview Section ===== -->
+<section id="gallery-preview" class="gallery-section" style="padding: 6rem 1.5rem; background: var(--cream);">
+  <div class="gallery-inner" style="max-width: 1080px; margin: 0 auto;">
+    <div class="gallery-head reveal" style="text-align: center; margin-bottom: 3rem;">
+      <p class="section-eyebrow" data-hi="हमारी नज़र से" data-en="Through Our Lens">हमारी नज़र से</p>
+      <h2 class="section-title" data-hi="शेखपुरा गैलरी" data-en="Sheikhpura Gallery">शेखपुरा गैलरी</h2>
+      <p class="section-sub" style="margin: 0 auto;" data-hi="शेखपुरा की पहाड़ियों, गलियों, त्योहारों और रोजमर्रा की जिंदगी की एक झलक।" data-en="Glimpses of Sheikhpura's hills, streets, festivals and everyday life.">शेखपुरा की पहाड़ियों, गलियों, त्योहारों और रोजमर्रा की जिंदगी की एक झलक।</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 2.5rem;">
+      <img src="assets/images/gallery/gallery-1.jpg" alt="Sheikhpura gallery photo 1" loading="lazy" decoding="async" style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+      <img src="assets/images/gallery/gallery-2.jpg" alt="Sheikhpura gallery photo 2" loading="lazy" decoding="async" style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+      <img src="assets/images/gallery/gallery-3.jpg" alt="Sheikhpura gallery photo 3" loading="lazy" decoding="async" style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+      <img src="assets/images/gallery/gallery-4.jpg" alt="Sheikhpura gallery photo 4" loading="lazy" decoding="async" style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+    </div>
+
+    <div style="text-align: center;">
+      <a href="gallery.html" class="btn btn-primary" data-hi="सभी फोटो देखें →" data-en="See All Photos →">सभी फोटो देखें →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Help Centre Preview Section ===== -->
+<section id="help-preview" class="help-section" style="padding: 6rem 1.5rem; background: var(--cream-soft);">
+  <div class="help-inner" style="max-width: 1080px; margin: 0 auto;">
+    <div class="help-head reveal" style="text-align: center; margin-bottom: 3rem;">
+      <p class="section-eyebrow" data-hi="आधिकारिक संपर्क" data-en="Official Contacts">आधिकारिक संपर्क</p>
+      <h2 class="section-title" data-hi="जिला प्रशासन" data-en="District Administration">जिला प्रशासन</h2>
+      <p class="section-sub" style="margin: 0 auto;" data-hi="शेखपुरा के शीर्ष अधिकारियों के संपर्क नंबर।" data-en="Contact numbers of top officials of Sheikhpura.">शेखपुरा के शीर्ष अधिकारियों के संपर्क नंबर।</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem;">
+
+      <!-- DM Card -->
+      <div class="help-card official-card"
+           data-title="District Magistrate (DM)"
+           data-title-en="District Magistrate (DM)"
+           data-title-hi="जिला मजिस्ट्रेट (DM)"
+           data-name="Shri Shekhar Anand"
+           data-phone="9473191400"
+           data-youtube=""
+           data-photo="assets/images/officials/dm-shekhar-anand.jpg"
+           role="button" tabindex="0"
+           style="cursor: pointer; display: flex; align-items: center; gap: 1rem; padding: 1.25rem; background: #fff; border: 1px solid var(--border-line); border-radius: 12px; text-decoration: none; transition: transform 0.2s;">
+        <img src="assets/images/officials/dm-shekhar-anand.jpg"
+             alt="Shri Shekhar Anand — District Magistrate, Sheikhpura"
+             loading="lazy" decoding="async"
+             style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; object-position: center top; border: 2px solid #E3A73C; flex-shrink: 0;">
+        <div>
+          <span style="font-size: 0.75rem; color: var(--ink-soft); font-family: var(--font-mono); text-transform: uppercase;" data-hi="जिला मजिस्ट्रेट (DM)" data-en="District Magistrate (DM)">जिला मजिस्ट्रेट (DM)</span>
+          <h4 style="font-size: 1.2rem; color: var(--indigo); margin: 0.2rem 0;">Shri Shekhar Anand</h4>
+        </div>
+      </div>
+
+      <!-- SP Card -->
+      <div class="help-card official-card"
+           data-title="Superintendent of Police (SP)"
+           data-title-en="Superintendent of Police (SP)"
+           data-title-hi="पुलिस अधीक्षक (SP)"
+           data-name="Shri Himanshu"
+           data-phone="9031828200"
+           data-youtube=""
+           data-photo="assets/images/officials/sp-himanshu.jpg"
+           role="button" tabindex="0"
+           style="cursor: pointer; display: flex; align-items: center; gap: 1rem; padding: 1.25rem; background: #fff; border: 1px solid var(--border-line); border-radius: 12px; text-decoration: none; transition: transform 0.2s;">
+        <img src="assets/images/officials/sp-himanshu.jpg"
+             alt="Shri Himanshu — Superintendent of Police, Sheikhpura"
+             loading="lazy" decoding="async"
+             style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; object-position: center top; border: 2px solid #E3A73C; flex-shrink: 0;">
+        <div>
+          <span style="font-size: 0.75rem; color: var(--ink-soft); font-family: var(--font-mono); text-transform: uppercase;" data-hi="पुलिस अधीक्षक (SP)" data-en="Superintendent of Police (SP)">पुलिस अधीक्षक (SP)</span>
+          <h4 style="font-size: 1.2rem; color: var(--indigo); margin: 0.2rem 0;">Shri Himanshu</h4>
+        </div>
+      </div>
+
+      <!-- SDM Card -->
+      <div class="help-card official-card"
+           data-title="Sub-Divisional Magistrate (SDM)"
+           data-title-en="Sub-Divisional Magistrate (SDM)"
+           data-title-hi="अनुमंडल पदाधिकारी (SDM)"
+           data-name="Smt. Priyanka Kumari"
+           data-phone="9473191402"
+           data-youtube=""
+           data-photo="assets/images/officials/sdm-priyanka-kumari.jpg"
+           role="button" tabindex="0"
+           style="cursor: pointer; display: flex; align-items: center; gap: 1rem; padding: 1.25rem; background: #fff; border: 1px solid var(--border-line); border-radius: 12px; text-decoration: none; transition: transform 0.2s;">
+        <img src="assets/images/officials/sdm-priyanka-kumari.jpg"
+             alt="Smt. Priyanka Kumari — Sub-Divisional Magistrate (SDM), Sheikhpura"
+             loading="lazy" decoding="async"
+             style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; object-position: center top; border: 2px solid #E3A73C; flex-shrink: 0;">
+        <div>
+          <span style="font-size: 0.75rem; color: var(--ink-soft); font-family: var(--font-mono); text-transform: uppercase;" data-hi="अनुमंडल पदाधिकारी (SDM)" data-en="Sub-Divisional Magistrate (SDM)">अनुमंडल पदाधिकारी (SDM)</span>
+          <h4 style="font-size: 1.2rem; color: var(--indigo); margin: 0.2rem 0;">Smt. Priyanka Kumari</h4>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align: center;">
+      <a href="help-centre.html" class="btn btn-primary" data-hi="पूरा हेल्प सेंटर देखें →" data-en="Explore Full Help Centre →">पूरा हेल्प सेंटर देखें →</a>
+    </div>
+  </div>
+</section>
+
 <!-- ===== About District ===== -->
 <section id="about" class="about-section">
   <div class="about-inner">
-
     <div class="about-head reveal">
-      <p class="section-eyebrow">Know Your District</p>
-      <h2 class="section-title">About Sheikhpura</h2>
-      <p class="section-sub">
-        A small but historic district in Bihar's Munger division — carved out on its own, rich in legacy.
-      </p>
+      <p class="section-eyebrow" data-hi="अपने जिले को जानें" data-en="Know Your District">अपने जिले को जानें</p>
+      <h2 class="section-title" data-hi="शेखपुरा के बारे में" data-en="About Sheikhpura">शेखपुरा के बारे में</h2>
+      <p class="section-sub" data-hi="बिहार के मुंगेर प्रमंडल का एक छोटा लेकिन ऐतिहासिक जिला — अपनी विरासत से भरपूर।" data-en="A small but historic district in Bihar's Munger division — carved out on its own, rich in legacy.">बिहार के मुंगेर प्रमंडल का एक छोटा लेकिन ऐतिहासिक जिला — अपनी विरासत से भरपूर।</p>
     </div>
 
     <div class="about-grid">
-
-      <!-- History narrative -->
       <div class="about-story reveal reveal-delay-1">
-        <h3>A Short History</h3>
-        <p>
-          Local legend traces Sheikhpura's founding to Hazrat Makhdum Shah Shoeb, a Sufi saint believed to have
-          settled here roughly six centuries ago, clearing dense forest to establish the town. The region later
-          became an important administrative centre under the Pallavas, and the well-known Dal Kuan was built
-          during the rule of Sher Shah Suri.
-        </p>
-        <p>
-          Sheikhpura was carved out as a separate district from Munger on 31 July 1994. It has given Bihar
-          notable figures, including the state's first Chief Minister, Dr. Shree Krishna Singh, along with
-          several freedom fighters and public leaders.
-        </p>
-        <p>
-          Magahi and Hindi are widely spoken across the district, alongside Urdu in parts of the town.
-        </p>
+        <h3 data-hi="एक संक्षिप्त इतिहास" data-en="A Short History">एक संक्षिप्त इतिहास</h3>
+        <p data-hi="स्थानीय किंवदंती के अनुसार, शेखपुरा की स्थापना हजरत मखदूम शाह शोएब से जुड़ी है, जो एक सूफी संत थे। माना जाता है कि उन्होंने लगभग छह सदियों पहले यहां डेरा डाला था और शहर की स्थापना के लिए घने जंगल को साफ किया था। यह क्षेत्र बाद में पल्लवों के शासनकाल में एक महत्वपूर्ण प्रशासनिक केंद्र बन गया, और प्रसिद्ध दाल कुआं शेर शाह सूरी के शासनकाल के दौरान बनाया गया था।" data-en="Local legend traces Sheikhpura's founding to Hazrat Makhdum Shah Shoeb, a Sufi saint believed to have settled here roughly six centuries ago, clearing dense forest to establish the town. The region later became an important administrative centre under the Pallavas, and the well-known Dal Kuan was built during the rule of Sher Shah Suri.">स्थानीय किंवदंती के अनुसार, शेखपुरा की स्थापना हजरत मखदूम शाह शोएब से जुड़ी है, जो एक सूफी संत थे।</p>
+        <p data-hi="31 जुलाई 1994 को मुंगेर से अलग करके शेखपुरा को एक अलग जिला बनाया गया था। इसने बिहार को कई प्रसिद्ध लोग दिए हैं, जिनमें राज्य के पहले मुख्यमंत्री डॉ. श्री कृष्ण सिंह भी शामिल हैं।" data-en="Sheikhpura was carved out as a separate district from Munger on 31 July 1994. It has given Bihar notable figures, including the state's first Chief Minister, Dr. Shree Krishna Singh, along with several freedom fighters and public leaders.">31 जुलाई 1994 को मुंगेर से अलग करके शेखपुरा को एक अलग जिला बनाया गया था।</p>
       </div>
 
-      <!-- Stats grid -->
       <div class="about-stats reveal reveal-delay-2">
-        <div class="dstat">
-          <span class="dstat-num">1994</span>
-          <span class="dstat-label">District Established</span>
-        </div>
-        <div class="dstat">
-          <span class="dstat-num">689 km²</span>
-          <span class="dstat-label">Total Area</span>
-        </div>
-        <div class="dstat">
-          <span class="dstat-num">6.36L+</span>
-          <span class="dstat-label">Population (2011)</span>
-        </div>
-        <div class="dstat">
-          <span class="dstat-num">6</span>
-          <span class="dstat-label">Administrative Blocks</span>
-        </div>
-        <div class="dstat">
-          <span class="dstat-num">310</span>
-          <span class="dstat-label">Villages</span>
-        </div>
-        <div class="dstat">
-          <span class="dstat-num">65.96%</span>
-          <span class="dstat-label">Literacy Rate</span>
-        </div>
+        <div class="dstat"><span class="dstat-num">1994</span><span class="dstat-label" data-hi="जिले की स्थापना" data-en="District Established">जिले की स्थापना</span></div>
+        <div class="dstat"><span class="dstat-num">689 km²</span><span class="dstat-label" data-hi="कुल क्षेत्रफल" data-en="Total Area">कुल क्षेत्रफल</span></div>
+        <div class="dstat"><span class="dstat-num">6.36L+</span><span class="dstat-label" data-hi="जनसंख्या (2011)" data-en="Population (2011)">जनसंख्या (2011)</span></div>
+        <div class="dstat"><span class="dstat-num">6</span><span class="dstat-label" data-hi="प्रखंड" data-en="Administrative Blocks">प्रखंड</span></div>
+        <div class="dstat"><span class="dstat-num">310</span><span class="dstat-label" data-hi="गांव" data-en="Villages">गांव</span></div>
+        <div class="dstat"><span class="dstat-num">65.96%</span><span class="dstat-label" data-hi="साक्षरता दर" data-en="Literacy Rate">साक्षरता दर</span></div>
       </div>
     </div>
 
-    <!-- Blocks strip -->
     <div class="blocks-strip reveal reveal-delay-3">
-      <span class="blocks-label">Blocks:</span>
+      <span class="blocks-label" data-hi="प्रखंड:" data-en="Blocks:">प्रखंड:</span>
       <span class="block-chip">Sheikhpura</span>
       <span class="block-chip">Barbigha</span>
       <span class="block-chip">Ariari</span>
@@ -211,118 +251,49 @@
       <span class="block-chip">Chewara</span>
       <span class="block-chip">Shekhopursarai</span>
     </div>
-
   </div>
 </section>
-<!-- ===== Contact / Advertise + Help & Feedback ===== -->
+
+<!-- ===== Contact / Advertise ===== -->
 <section id="contact" class="contact-section">
   <div class="contact-inner">
-
     <div class="contact-head reveal">
-      <p class="section-eyebrow">Get in touch</p>
-      <h2 class="section-title">Connect With Apna Sheikhpura</h2>
-      <p class="section-sub">
-        Want to promote your business, share a story, or just have a question — reach out directly.
-      </p>
+      <p class="section-eyebrow" data-hi="संपर्क करें" data-en="Get in touch">संपर्क करें</p>
+      <h2 class="section-title" data-hi="अपना शेखपुरा से जुड़ें" data-en="Connect With Apna Sheikhpura">अपना शेखपुरा से जुड़ें</h2>
+      <p class="section-sub" data-hi="व्यवसाय का प्रचार करना चाहते हैं, कहानी साझा करना चाहते हैं, या कोई सवाल है — सीधे संपर्क करें।" data-en="Want to promote your business, share a story, or just have a question — reach out directly.">व्यवसाय का प्रचार करना चाहते हैं, कहानी साझा करना चाहते हैं, या कोई सवाल है — सीधे संपर्क करें।</p>
     </div>
 
     <div class="contact-grid">
-
-      <!-- Contact cards -->
       <div class="contact-cards reveal reveal-delay-1">
         <a class="contact-card" href="https://wa.me/919234727830" target="_blank" rel="noopener">
           <span class="cc-icon" aria-hidden="true">✆</span>
           <span class="cc-body">
-            <span class="cc-label">WhatsApp</span>
+            <span class="cc-label" data-hi="व्हाट्सएप" data-en="WhatsApp">व्हाट्सएप</span>
             <span class="cc-value">+91 92347 27830</span>
           </span>
         </a>
-
         <a class="contact-card" href="https://mail.google.com/mail/?view=cm&fs=1&to=apnasheikhpura50@gmail.com" target="_blank" rel="noopener">
           <span class="cc-icon" aria-hidden="true">✉</span>
           <span class="cc-body">
-            <span class="cc-label">Email</span>
+            <span class="cc-label" data-hi="ईमेल" data-en="Email">ईमेल</span>
             <span class="cc-value">apnasheikhpura50@gmail.com</span>
           </span>
         </a>
-
         <a class="contact-card" href="https://www.instagram.com/apna_sheikhpura" target="_blank" rel="noopener">
           <span class="cc-icon" aria-hidden="true">◎</span>
           <span class="cc-body">
-            <span class="cc-label">Instagram</span>
+            <span class="cc-label" data-hi="इंस्टाग्राम" data-en="Instagram">इंस्टाग्राम</span>
             <span class="cc-value">@apna_sheikhpura</span>
           </span>
         </a>
-
-        <a class="contact-card" href="https://www.facebook.com/share/1H6P6iEAvJ/" target="_blank" rel="noopener">
-          <span class="cc-icon" aria-hidden="true">📘</span>
-          <span class="cc-body">
-            <span class="cc-label">Facebook</span>
-            <span class="cc-value">Apna Sheikhpura</span>
-          </span>
-        </a>
-
-        <a class="contact-card" href="https://www.instagram.com/channel/AbbxLFxYyrW107o8/" target="_blank" rel="noopener">
-          <span class="cc-icon" aria-hidden="true">👥</span>
-          <span class="cc-body">
-            <span class="cc-label">Community</span>
-            <span class="cc-value">Join our group</span>
-          </span>
-        </a>
       </div>
 
-      <!-- Advertise note -->
       <div class="advertise-note reveal reveal-delay-2">
-        <h3>Promote Your Business</h3>
-        <p>
-          Story shoutouts, dedicated posts, or reel promotions — all available.
-          Message us on WhatsApp for pricing and package details.
-        </p>
-        <a href="https://wa.me/919234727830?text=Hi%2C%20I%27d%20like%20to%20promote%20my%20business" target="_blank" rel="noopener" class="btn btn-primary">
-          WhatsApp for Promotion
-        </a>
+        <h3 data-hi="अपने व्यवसाय को बढ़ावा दें" data-en="Promote Your Business">अपने व्यवसाय को बढ़ावा दें</h3>
+        <p data-hi="स्टोरी शाउटआउट, समर्पित पोस्ट, या रील प्रमोशन — सब उपलब्ध हैं। मूल्य और पैकेज विवरण के लिए हमें व्हाट्सएप पर संदेश भेजें।" data-en="Story shoutouts, dedicated posts, or reel promotions — all available. Message us on WhatsApp for pricing and package details.">स्टोरी शाउटआउट, समर्पित पोस्ट, या रील प्रमोशन — सब उपलब्ध हैं। मूल्य और पैकेज विवरण के लिए हमें व्हाट्सएप पर संदेश भेजें।</p>
+        <a href="https://wa.me/919234727830?text=Hi%2C%20I%27d%20like%20to%20promote%20my%20business" target="_blank" rel="noopener" class="btn btn-primary" data-hi="प्रमोशन के लिए व्हाट्सएप करें" data-en="WhatsApp for Promotion">प्रमोशन के लिए व्हाट्सएप करें</a>
       </div>
     </div>
-
-    <!-- Help & Feedback form -->
-    <div class="feedback-block reveal reveal-delay-3">
-      <div class="feedback-head">
-        <p class="section-eyebrow">Help &amp; Feedback</p>
-        <h3>Got something to tell us?</h3>
-        <p class="section-sub">Share a suggestion, complaint, or a local story idea — fill the form and we'll get back to you on WhatsApp or email.</p>
-      </div>
-
-      <form class="feedback-form" id="feedbackForm">
-        <div class="form-row">
-          <label for="fbName">Name</label>
-          <input type="text" id="fbName" name="name" placeholder="Your name" required>
-        </div>
-
-        <div class="form-row">
-          <label for="fbContact">Email or Phone</label>
-          <input type="text" id="fbContact" name="contact" placeholder="Where should we reply?" required>
-        </div>
-
-        <div class="form-row">
-          <label for="fbType">Type</label>
-          <select id="fbType" name="type">
-            <option value="Feedback">Feedback</option>
-            <option value="Complaint">Complaint</option>
-            <option value="Local Update">Local Update / Story Idea</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-
-        <div class="form-row form-row-full">
-          <label for="fbMessage">Message</label>
-          <textarea id="fbMessage" name="message" rows="4" placeholder="Write your message..." required></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-primary form-submit">Send</button>
-        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-
   </div>
 </section>
 
@@ -333,4 +304,32 @@
 
 <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
 
+<!-- ===== Official Details Modal (For Home Page) ===== -->
+<div class="modal-overlay" id="officialModal">
+  <div class="modal-box" style="text-align: center; padding: 2.5rem 2rem;">
+    <button type="button" class="modal-close" id="officialModalClose" aria-label="Close">&times;</button>
+
+    <div style="width: 90px; height: 90px; border-radius: 50%; overflow: hidden; margin: 0 auto 1rem; border: 3px solid #E3A73C; background: rgba(227, 167, 60, 0.15);">
+      <img id="offPhoto"
+           src="assets/images/officials/dm-shekhar-anand.jpg"
+           alt="Official photo"
+           style="width: 100%; height: 100%; object-fit: cover; object-position: center top;"
+           onerror="this.onerror=null; this.style.display='none';">
+    </div>
+
+    <h3 class="modal-title" id="offTitle" style="margin-bottom: 0.5rem; color: var(--brick); font-size: 1.1rem; font-family: var(--font-mono); text-transform: uppercase;">District Magistrate (DM)</h3>
+    <p style="font-family: var(--font-display); font-size: 1.5rem; color: var(--indigo); font-weight: 800; margin-bottom: 2rem;" id="offName">Shri Shekhar Anand</p>
+
+    <a href="#" id="offCallBtn" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem; justify-content: center; background: var(--leaf); color: white; border: none;">
+      <span>📞</span> Call Now
+    </a>
+
+    <a href="#" id="offYoutubeBtn" target="_blank" rel="noopener" class="btn btn-ghost" style="width: 100%; justify-content: center; border-color: #FF0000; color: #FF0000; display: none;">
+      <span>▶️</span> मुलाकात की परकरिया
+    </a>
+  </div>
+</div>
+
 <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tourism | Apna Sheikhpura</title>
+<meta name="description" content="Discover the famous tourist places and hidden gems of Sheikhpura, Bihar. Explore hills, temples, parks, and nature.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Hind:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/png" href="assets/images/logos/favicon.png">
+</head>
+<body>
+
+<!-- ===== Ticker ===== -->
+<div class="ticker-bar" aria-label="Latest updates ticker">
+  <div class="ticker-track" id="tickerTrack">
+    <a class="ticker-item" href="index.html" data-hi="🏠 अपना शेखपुरा — होम" data-en="🏠 Apna Sheikhpura — Home">🏠 अपना शेखपुरा — होम</a>
+    <a class="ticker-item" href="https://wa.me/919234727830" target="_blank" rel="noopener" data-hi="✆ अपना शेखपुरा: +91 92347 27830" data-en="✆ Apna Sheikhpura: +91 92347 27830">✆ अपना शेखपुरा: +91 92347 27830</a>
+  </div>
+</div>
+
+<!-- ===== Navbar ===== -->
+<header class="site-header" id="siteHeader">
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <img src="assets/images/logos/apna-sheikhpura-logo.png" alt="Apna Sheikhpura logo" class="brand-mark">
+      <span class="brand-text">Apna <em>Sheikhpura</em></span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" style="display:none;">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-hi="होम" data-en="Home">होम</a></li>
+      <li><a href="index.html#about" data-hi="जिले के बारे में" data-en="About District">जिले के बारे में</a></li>
+      <li><a href="gallery.html" data-hi="गैलरी" data-en="Gallery">गैलरी</a></li>
+      <li><a href="tourism.html" class="active" data-hi="पर्यटन" data-en="Tourism">पर्यटन</a></li>
+      <li><a href="help-centre.html" data-hi="हेल्प सेंटर" data-en="Help Centre">हेल्प सेंटर</a></li>
+      <li><a href="partners.html" data-hi="पार्टनर्स" data-en="Partners">पार्टनर्स</a></li>
+      <li><a href="puzzle.html" data-hi="खेलें" data-en="Play">खेलें</a></li>
+      <li><a href="index.html#contact" class="nav-cta" data-hi="विज्ञापन" data-en="Advertise">विज्ञापन</a></li>
+    </ul>
+
+    <button id="langSwitch" class="btn btn-ghost" aria-label="Switch language" style="padding: 0.4rem 0.8rem; border-radius: 8px; font-weight: 700; margin-left: 0.5rem;"><span id="langText">EN</span></button>
+
+    <span class="scroll-progress" id="scrollProgress" aria-hidden="true"></span>
+  </nav>
+</header>
+
+<!-- ===== Tourism Hero ===== -->
+<section class="tourism-hero" style="margin-top: var(--header-h); padding: 6rem 1.5rem 3rem; background: var(--indigo-deep); text-align: center; color: white;">
+  <h1 style="font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900;" data-hi="शेखपुरा घूमें" data-en="Explore Sheikhpura">शेखपुरा घूमें</h1>
+  <p style="margin-top: 1rem; font-size: 1.1rem; color: rgba(241,233,214,0.8); max-width: 600px; margin-left: auto; margin-right: auto;" data-hi="प्रसिद्ध ऐतिहासिक पहाड़ियों से लेकर छिपे हुए प्राकृतिक रत्नों तक — हमारे जिले की सुंदरता को जानें।" data-en="From famous historical hills to hidden natural gems — discover the beauty of our district.">प्रसिद्ध ऐतिहासिक पहाड़ियों से लेकर छिपे हुए प्राकृतिक रत्नों तक — हमारे जिले की सुंदरता को जानें।</p>
+</section>
+
+<!-- ===== Famous Places ===== -->
+<section id="famous" style="padding: 5rem 1.5rem; background: var(--cream);">
+  <div style="max-width: 1080px; margin: 0 auto;">
+    <div style="margin-bottom: 3rem;">
+      <h2 class="section-title" data-hi="🏛️ प्रसिद्ध पर्यटक स्थल" data-en="🏛️ Famous Tourist Places">🏛️ प्रसिद्ध पर्यटक स्थल</h2>
+      <p class="section-sub" data-hi="शेखपुरा में घूमने के लिए जरूर जाने वाली जगहें।" data-en="Must-visit locations in Sheikhpura.">शेखपुरा में घूमने के लिए जरूर जाने वाली जगहें।</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+
+      <!-- Place 1: Girihinda Pahad -->
+      <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--border-line); display: flex; flex-direction: column;">
+        <img src="assets/images/tourism/girihinda-pahad.jpg" alt="Girihinda Pahad (Girihinda Mountain), Sheikhpura" loading="lazy" decoding="async" style="width: 100%; height: 200px; object-fit: cover;">
+        <div style="padding: 1.5rem; display: flex; flex-direction: column; flex: 1;">
+          <h3 style="font-family: var(--font-display); font-size: 1.4rem; color: var(--indigo); margin-bottom: 0.5rem;" data-hi="गिरिहिंडा पहाड़" data-en="Girihinda Pahad">गिरिहिंडा पहाड़</h3>
+          <p style="font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 0.6rem;">📍 Girihinda, Sheikhpura</p>
+          <p style="font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 1.2rem; flex: 1;" data-hi="लगभग 800 फीट ऊँची पहाड़ी — छोटी ट्रेकिंग, ऊपर से शानदार नज़ारा और महाभारत काल से जुड़ी मान्यता वाला शिव-पार्वती / बाबा कामेश्वर नाथ मंदिर। प्रवेश निःशुल्क, समय: सुबह 9:00 – शाम 6:00।" data-en="A roughly 800-foot hill offering short hikes, hilltop views, and a Shiva-Parvati / Baba Kameshwar Nath shrine tied to Mahabharata lore. Free entry, timing: 9:00 AM – 6:00 PM.">लगभग 800 फीट ऊँची पहाड़ी — छोटी ट्रेकिंग, ऊपर से शानदार नज़ारा और महाभारत काल से जुड़ी मान्यता वाला शिव-पार्वती / बाबा कामेश्वर नाथ मंदिर। प्रवेश निःशुल्क, समय: सुबह 9:00 – शाम 6:00।</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Girihinda+Pahad+Sheikhpura" target="_blank" rel="noopener" class="btn btn-ghost" style="width: 100%; justify-content: center; border-color: var(--leaf); color: var(--leaf);" data-hi="🗺️ गूगल मैप्स पर देखें" data-en="🗺️ View on Google Maps">🗺️ गूगल मैप्स पर देखें</a>
+        </div>
+      </div>
+
+      <!-- Place 2: Shyama Sarowar Park -->
+      <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--border-line); display: flex; flex-direction: column;">
+        <img src="assets/images/tourism/shyama-sarowar-park.jpg" alt="Shyama Sarowar Park, Sheikhpura–Kusmaha Road" loading="lazy" decoding="async" style="width: 100%; height: 200px; object-fit: cover;">
+        <div style="padding: 1.5rem; display: flex; flex-direction: column; flex: 1;">
+          <h3 style="font-family: var(--font-display); font-size: 1.4rem; color: var(--indigo); margin-bottom: 0.5rem;" data-hi="श्यामा सरोवर पार्क" data-en="Shyama Sarowar Park">श्यामा सरोवर पार्क</h3>
+          <p style="font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 0.6rem;">📍 Sheikhpura–Kusmaha Road, Sheikhpura</p>
+          <p style="font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 1.2rem; flex: 1;" data-hi="बीच में तालाब, पहाड़ी के नज़ारे, वॉकिंग पाथ और परिवार के लिए सुविधाओं वाला स्थानीय पार्क। समय लगभग सुबह 5:00 – शाम 7:00 (कैश ही स्वीकार्य)।" data-en="A local park along Sheikhpura–Kusmaha Road with a central pond, hill views, walking paths and family amenities. Open roughly 5:00 AM – 7:00 PM (cash-only).">बीच में तालाब, पहाड़ी के नज़ारे, वॉकिंग पाथ और परिवार के लिए सुविधाओं वाला स्थानीय पार्क। समय लगभग सुबह 5:00 – शाम 7:00 (कैश ही स्वीकार्य)।</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Shyama+Sarowar+Park+Sheikhpura" target="_blank" rel="noopener" class="btn btn-ghost" style="width: 100%; justify-content: center; border-color: var(--leaf); color: var(--leaf);" data-hi="🗺️ गूगल मैप्स पर देखें" data-en="🗺️ View on Google Maps">🗺️ गूगल मैप्स पर देखें</a>
+        </div>
+      </div>
+
+      <!-- Place 3: Arghauti Pokhar -->
+      <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--border-line); display: flex; flex-direction: column;">
+        <img src="assets/images/tourism/arghauti-pokhar.jpg" alt="Arghauti Pokhar, Sheikhpura" loading="lazy" decoding="async" style="width: 100%; height: 200px; object-fit: cover;">
+        <div style="padding: 1.5rem; display: flex; flex-direction: column; flex: 1;">
+          <h3 style="font-family: var(--font-display); font-size: 1.4rem; color: var(--indigo); margin-bottom: 0.5rem;" data-hi="अरघौती पोखर" data-en="Arghauti Pokhar">अरघौती पोखर</h3>
+          <p style="font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 0.6rem;">📍 Arghauti, Sheikhpura</p>
+          <p style="font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 1.2rem; flex: 1;" data-hi="जिले के आधिकारिक पर्यटन पृष्ठ में उल्लिखित स्थानीय जल स्थल — शांत वातावरण और प्राकृतिक दृश्य के लिए जाना जाता है।" data-en="A local water spot listed on the official district tourism page — known for its calm surroundings and natural views.">जिले के आधिकारिक पर्यटन पृष्ठ में उल्लिखित स्थानीय जल स्थल — शांत वातावरण और प्राकृतिक दृश्य के लिए जाना जाता है।</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Arghauti+Pokhar+Sheikhpura" target="_blank" rel="noopener" class="btn btn-ghost" style="width: 100%; justify-content: center; border-color: var(--leaf); color: var(--leaf);" data-hi="🗺️ गूगल मैप्स पर देखें" data-en="🗺️ View on Google Maps">🗺️ गूगल मैप्स पर देखें</a>
+        </div>
+      </div>
+
+      <!-- Place 4: Matokhar Dah -->
+      <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--border-line); display: flex; flex-direction: column;">
+        <img src="assets/images/tourism/matokhar-dah.jpg" alt="Matokhar Dah reservoir near Sheikhpura" loading="lazy" decoding="async" style="width: 100%; height: 200px; object-fit: cover;">
+        <div style="padding: 1.5rem; display: flex; flex-direction: column; flex: 1;">
+          <h3 style="font-family: var(--font-display); font-size: 1.4rem; color: var(--indigo); margin-bottom: 0.5rem;" data-hi="मटोखर दह" data-en="Matokhar Dah">मटोखर दह</h3>
+          <p style="font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 0.6rem;">📍 Matokhar (लगभग 7 km पश्चिम), Sheikhpura</p>
+          <p style="font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 1.2rem; flex: 1;" data-hi="शेखपुरा शहर से लगभग 7 किमी पश्चिम में स्थित जलाशय/झील — स्थानीय यात्रा रिपोर्टों में इसे सुंदर दृश्य स्थल के रूप में विकसित करने का उल्लेख है।" data-en="A reservoir/lake about 7 km west of Sheikhpura town, noted in local travel coverage for development as a scenic stop.">शेखपुरा शहर से लगभग 7 किमी पश्चिम में स्थित जलाशय/झील — स्थानीय यात्रा रिपोर्टों में इसे सुंदर दृश्य स्थल के रूप में विकसित करने का उल्लेख है।</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Matokhar+Dah+Sheikhpura" target="_blank" rel="noopener" class="btn btn-ghost" style="width: 100%; justify-content: center; border-color: var(--leaf); color: var(--leaf);" data-hi="🗺️ गूगल मैप्स पर देखें" data-en="🗺️ View on Google Maps">🗺️ गूगल मैप्स पर देखें</a>
+        </div>
+      </div>
+
+      <!-- Place 5: Shri Vishnu Temple -->
+      <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--border-line); display: flex; flex-direction: column;">
+        <img src="assets/images/tourism/shri-vishnu-temple.jpg" alt="Shri Vishnu Temple, Saamas / Barbigha, Sheikhpura" loading="lazy" decoding="async" style="width: 100%; height: 200px; object-fit: cover;">
+        <div style="padding: 1.5rem; display: flex; flex-direction: column; flex: 1;">
+          <h3 style="font-family: var(--font-display); font-size: 1.4rem; color: var(--indigo); margin-bottom: 0.5rem;" data-hi="श्री विष्णु मंदिर" data-en="Shri Vishnu Temple">श्री विष्णु मंदिर</h3>
+          <p style="font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 0.6rem;">📍 Saamas / Barbigha, Sheikhpura</p>
+          <p style="font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 1.2rem; flex: 1;" data-hi="बड़े तालाब परिसर के किनारे स्थित — यहाँ भगवान विष्णु की विशाल काली ग्रेनाइट प्रतिमा (लगभग 7.5 फीट × 3.5 फीट) है, जो 1992 में खुदाई में मिली थी।" data-en="Set beside a large pond campus — known for a large black granite Lord Vishnu idol (reported at 7.5 ft by 3.5 ft), unearthed in 1992.">बड़े तालाब परिसर के किनारे स्थित — यहाँ भगवान विष्णु की विशाल काली ग्रेनाइट प्रतिमा (लगभग 7.5 फीट × 3.5 फीट) है, जो 1992 में खुदाई में मिली थी।</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Shri+Vishnu+Temple+Saamas+Barbigha+Sheikhpura" target="_blank" rel="noopener" class="btn btn-ghost" style="width: 100%; justify-content: center; border-color: var(--leaf); color: var(--leaf);" data-hi="🗺️ गूगल मैप्स पर देखें" data-en="🗺️ View on Google Maps">🗺️ गूगल मैप्स पर देखें</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== Hidden Gems (Coming Soon) ===== -->
+<section id="hidden" style="padding: 5rem 1.5rem; background: var(--cream-soft);">
+  <div style="max-width: 1080px; margin: 0 auto;">
+    <div style="margin-bottom: 2.5rem; text-align: center;">
+      <h2 class="section-title" data-hi="💎 छिपे रत्न (अनदेखी जगहें)" data-en="💎 Hidden Gems (Offbeat Places)">💎 छिपे रत्न (अनदेखी जगहें)</h2>
+      <p class="section-sub" style="margin: 0 auto;" data-hi="शेखपुरा की वो खूबसूरत जगहें जिनके बारे में बहुत कम लोग जानते हैं।" data-en="Beautiful spots of Sheikhpura that very few people know about.">शेखपुरा की वो खूबसूरत जगहें जिनके बारे में बहुत कम लोग जानते हैं।</p>
+    </div>
+
+    <!-- Coming Soon Box -->
+    <div style="background: white; border: 2px dashed var(--border-line); border-radius: 20px; padding: 3rem 1.5rem; text-align: center; max-width: 720px; margin: 0 auto 2rem;">
+      <div style="font-size: 3rem; margin-bottom: 0.8rem;">🧭</div>
+      <h3 style="font-family: var(--font-display); font-size: 1.6rem; color: var(--indigo); margin-bottom: 0.6rem;" data-hi="जल्द आ रहे हैं — एक्सप्लोरिंग जारी है" data-en="Coming Soon — Under Exploration">जल्द आ रहे हैं — एक्सप्लोरिंग जारी है</h3>
+      <p style="font-size: 0.95rem; color: var(--ink-soft); max-width: 520px; margin: 0 auto;" data-hi="अभी हम शेखपुरा की अनदेखी जगहों की तस्वीरें और पूरी जानकारी जुटा रहे हैं। अनुमति और सही जानकारी मिलते ही ये जगहें यहाँ दिखाई जाएँगी।" data-en="We are currently collecting photos and verified details of Sheikhpura's undiscovered places. They will be displayed here once we have permission and complete information.">अभी हम शेखपुरा की अनदेखी जगहों की तस्वीरें और पूरी जानकारी जुटा रहे हैं। अनुमति और सही जानकारी मिलते ही ये जगहें यहाँ दिखाई जाएँगी।</p>
+    </div>
+
+    <!-- Note + WhatsApp Share -->
+    <div style="background: rgba(227, 167, 60, 0.12); border: 1px solid rgba(227, 167, 60, 0.5); border-radius: 16px; padding: 1.75rem 1.5rem; max-width: 720px; margin: 0 auto; text-align: center;">
+      <p style="font-size: 0.95rem; color: var(--indigo); margin-bottom: 1rem; line-height: 1.6;"
+         data-hi="📝 <strong>नोट:</strong> अगर आपके पास शेखपुरा के आसपास कोई अच्छी या अनदेखी जगह है, तो कृपया हमें उस <strong>जगह का नाम</strong> और <strong>गाँव का नाम</strong> ज़रूर बताएं। हम उसे यहाँ जोड़ने की कोशिश करेंगे।"
+         data-en="📝 <strong>Note:</strong> If you know any good or undiscovered place around Sheikhpura, please share the <strong>place name</strong> and <strong>village name</strong> with us. We will try to add it here.">
+        📝 <strong>नोट:</strong> अगर आपके पास शेखपुरा के आसपास कोई अच्छी या अनदेखी जगह है, तो कृपया हमें उस <strong>जगह का नाम</strong> और <strong>गाँव का नाम</strong> ज़रूर बताएं। हम उसे यहाँ जोड़ने की कोशिश करेंगे।
+      </p>
+      <a href="https://wa.me/919234727830?text=Hi%2C%20I%20know%20a%20hidden%20place%20in%20Sheikhpura.%20Place%20Name%3A%20____%20%7C%20Village%20Name%3A%20____"
+         target="_blank" rel="noopener"
+         class="btn btn-primary"
+         style="justify-content: center;"
+         data-hi="📲 जगह की जानकारी व्हाट्सएप पर भेजें"
+         data-en="📲 Send place details on WhatsApp">📲 जगह की जानकारी व्हाट्सएप पर भेजें</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <p>© <span id="year"></span> Apna Sheikhpura. Designed &amp; Developed by Adarsh Priydarshi.</p>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+<script src="js/script.js"></script>
+</body>
+</html>

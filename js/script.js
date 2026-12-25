@@ -23,32 +23,36 @@ document.addEventListener('DOMContentLoaded', () => {
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
 
-  navToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', isOpen);
-    navToggle.classList.toggle('is-active', isOpen);
-  });
-
-  // Close mobile menu when a link is tapped
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.classList.remove('is-active');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+      navToggle.classList.toggle('is-active', isOpen);
     });
-  });
 
-  // Close the menu when tapping outside it, or pressing Escape
-  document.addEventListener('click', (e) => {
-    if (!navLinks.classList.contains('open')) return;
-    if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.classList.remove('is-active');
-    }
-  });
+    // Close mobile menu when a link is tapped
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.classList.remove('is-active');
+      });
+    });
+
+    // Close the menu when tapping outside it
+    document.addEventListener('click', (e) => {
+      if (!navLinks.classList.contains('open')) return;
+      if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.classList.remove('is-active');
+      }
+    });
+  }
+
+  // Close menu on Escape
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+    if (e.key === 'Escape' && navLinks && navLinks.classList.contains('open')) {
       navLinks.classList.remove('open');
       navToggle.setAttribute('aria-expanded', 'false');
       navToggle.classList.remove('is-active');
@@ -59,22 +63,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---- Image fade-in: photos ease in softly once they finish loading.
-     Without JS, images stay fully visible (progressive enhancement). ---- */
+  /* ---- Image fade-in: photos ease in softly once they finish loading. ---- */
   document.querySelectorAll('img').forEach(img => {
     const markLoaded = () => {
       img.classList.remove('img-loading');
       img.classList.add('img-loaded');
     };
-    if (img.complete && img.naturalWidth) return; // already visible, nothing to do
+    if (img.complete && img.naturalWidth) return;
     img.classList.add('img-loading');
     img.addEventListener('load', markLoaded, { once: true });
-    img.addEventListener('error', markLoaded, { once: true }); // never leave an image stuck hidden
+    img.addEventListener('error', markLoaded, { once: true });
   });
 
-  /* ---- Reading progress bar + scrollspy + back-to-top ----
-     One rAF-throttled scroll handler drives all three, so scrolling
-     stays smooth even with all the extra UI. */
+  /* ---- Reading progress bar + scrollspy + back-to-top ---- */
   const progressBar = document.getElementById('scrollProgress');
   const backToTop = document.getElementById('backToTop');
   const spyLinks = Array.from(document.querySelectorAll('.nav-links a:not(.nav-cta)'));
@@ -127,13 +128,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---- Scroll reveal: fade/slide elements in as they enter viewport ---- */
+  /* ---- Scroll reveal ---- */
   const revealEls = document.querySelectorAll('.reveal');
 
-  // Mark an element visible, then drop the reveal classes once the entrance
-  // finishes — hover transitions then run instantly again (no stagger delay
-  // left over) and :hover transforms aren't overridden by the reveal's
-  // own transform (a specificity quirk that used to mute card hovers).
   const revealNow = (el) => {
     if (el.classList.contains('is-visible')) return;
     el.classList.add('is-visible');
@@ -147,7 +144,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (revealEls.length) {
     if (!('IntersectionObserver' in window)) {
-      // Very old browser: just show everything immediately.
       revealEls.forEach(el => el.classList.add('is-visible'));
     } else {
       const revealObserver = new IntersectionObserver((entries) => {
@@ -161,8 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       revealEls.forEach(el => revealObserver.observe(el));
 
-      // Safety net 1: whatever is on the first screen right now must be
-      // visible shortly after load, even if the observer misses it.
+      // Safety net 1: first-screen elements
       setTimeout(() => {
         revealEls.forEach(el => {
           const rect = el.getBoundingClientRect();
@@ -170,17 +165,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }, 600);
 
-      // Safety net 2 (belt & braces): a light poll that reveals anything
-      // that should already be on screen — content must never get stuck
-      // invisible, even in a buggy embedded webview. Stops once the page
-      // has been scrolled to the bottom.
+      // Safety net 2: poll for missed elements
       const revealFallback = setInterval(() => {
         let pending = false;
         revealEls.forEach(el => {
           if (el.classList.contains('is-visible')) return;
           const rect = el.getBoundingClientRect();
-          // Anything at or above the viewport's bottom edge should be
-          // visible by now (covers fast scrolling past a section too).
           if (rect.top < window.innerHeight) revealNow(el);
           else pending = true;
         });
@@ -190,10 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /* ---- Gallery photo wall: each tile independently crossfades to a
-     random photo from the pool every ~2.5s. To add more photos, just add
-     the file to assets/images/gallery/ and add its path below — nothing
-     else needs to change. */
+  /* ---- Gallery photo wall ---- */
   const GALLERY_PHOTOS = [
     'assets/images/gallery/gallery-1.jpg',
     'assets/images/gallery/gallery-2.jpg',
@@ -230,14 +217,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const tilesArr = Array.from(galleryTileImgs);
     tilesArr.forEach(img => { img.dataset.current = img.getAttribute('src'); });
 
-    // Make each tile's shape match whatever photo is currently in it —
-    // portrait photos get a tall slot, wide landscape photos get a wide
-    // slot, everything else gets a normal square-ish slot. This is only
-    // applied ONCE per tile (on first load) — not on every rotation —
-    // because changing a tile's shape mid-rotation shifts the whole grid's
-    // height, which pushes the sections below it up and down. Fixing the
-    // shape once keeps the page layout stable; only the photo itself
-    // crossfades after that.
     function matchTileShapeToPhoto(img) {
       const tile = img.closest('.gallery-tile');
       if (!tile || !img.naturalWidth || !img.naturalHeight) return;
@@ -259,10 +238,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (img.complete && img.naturalWidth) applyOnce();
     });
 
-    // A few tiles cycle noticeably faster (5s / 8s / 10s) for a bit of
-    // life, while most tiles stay calm at 15-17s. Fast tiles are spread
-    // out across the grid (not next to each other) so it doesn't look like
-    // one corner is doing all the work.
     const FAST_TILE_INDEXES = { 1: 5000, 5: 8000, 9: 10000 };
 
     function pickDifferentPhoto(currentSrc, currentlyShown) {
@@ -288,8 +263,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     tilesArr.forEach((img, i) => {
-      const interval = FAST_TILE_INDEXES[i] || (15000 + Math.random() * 2000); // 15-17s for the rest
-      const initialDelay = interval; // first change happens after one full interval, not sooner
+      const interval = FAST_TILE_INDEXES[i] || (15000 + Math.random() * 2000);
+      const initialDelay = interval;
       setTimeout(function tick() {
         rotateOneTile(img);
         setInterval(() => rotateOneTile(img), interval);
@@ -297,15 +272,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---- Photo Puzzle Game ----
-     3x3 puzzle. currentOrder[i] = which piece (0-8) sits at grid position i.
-     Solved when currentOrder[i] === i for all i.
-     Supports both: drag a tile onto another to swap (mouse or finger),
-     and a simple tap-tap fallback for anyone who doesn't drag. */
+  /* ---- Photo Puzzle Game ---- */
   const puzzleGrid = document.getElementById('puzzleGrid');
 
-  // Pool of puzzle photos — a random one is picked each new game.
-  // Add more paths here any time; no other code changes needed.
   const PUZZLE_PHOTOS = [
     'assets/images/puzzle-photo.jpg',
     'assets/images/puzzle-photo-2.jpg',
@@ -313,24 +282,19 @@ document.addEventListener('DOMContentLoaded', () => {
     'assets/images/puzzle-photo-4.jpg',
   ];
 
-  // Paste the Google Apps Script Web App URL here once deployed (see setup
-  // steps) to start saving Name / Instagram / Moves to the Google Sheet.
   const PUZZLE_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwKZfGAg1oXuLK8fpe-RUblQ1IioUGgicCsgbRUOJBYEm3qb7LqnA7-CAkO6cqqiDY2/exec';
 
   if (puzzleGrid) {
     const GRID_SIZE = 3;
     const TOTAL = GRID_SIZE * GRID_SIZE;
-    const DRAG_THRESHOLD = 8; // px of movement before a tap becomes a drag
+    const DRAG_THRESHOLD = 8;
 
     let currentOrder = [];
-    let selectedIndex = null;   // used for tap-tap fallback
+    let selectedIndex = null;
     let moveCount = 0;
     let currentPhoto = PUZZLE_PHOTOS[0];
-
-    // cosmetic: grid positions of the last swap, so those tiles can "pop"
     let lastSwapPositions = null;
 
-    // drag state
     let dragTile = null;
     let dragFromPos = null;
     let dragStartX = 0, dragStartY = 0;
@@ -349,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function pieceBackgroundPosition(pieceIndex) {
       const col = pieceIndex % GRID_SIZE;
       const row = Math.floor(pieceIndex / GRID_SIZE);
-      const step = 100 / (GRID_SIZE - 1); // 0%, 50%, 100% for a 3x3 grid
+      const step = 100 / (GRID_SIZE - 1);
       return `${col * step}% ${row * step}%`;
     }
 
@@ -364,7 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const j = Math.floor(Math.random() * (i + 1));
           [arr[i], arr[j]] = [arr[j], arr[i]];
         }
-      } while (arr.every((piece, i) => piece === i)); // avoid an already-solved shuffle
+      } while (arr.every((piece, i) => piece === i));
       return arr;
     }
 
@@ -391,9 +355,8 @@ document.addEventListener('DOMContentLoaded', () => {
         tile.dataset.gridPos = gridPos;
         tile.setAttribute('role', 'button');
         tile.setAttribute('aria-label', `Puzzle piece, position ${gridPos + 1}`);
-        tile.style.touchAction = 'none'; // let us handle the gesture ourselves
+        tile.style.touchAction = 'none';
         tile.addEventListener('pointerdown', (e) => onPointerDown(e, gridPos, tile));
-        // small pop on the two tiles that were just swapped
         if (lastSwapPositions && lastSwapPositions.includes(gridPos)) {
           tile.classList.add('puzzle-swap');
           tile.addEventListener('animationend', () => tile.classList.remove('puzzle-swap'), { once: true });
@@ -428,7 +391,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isDragging) {
         dragTile.style.transform = `translate(${dx}px, ${dy}px) scale(1.06)`;
 
-        // figure out which tile we're hovering over
         dragTile.style.pointerEvents = 'none';
         const under = document.elementFromPoint(e.clientX, e.clientY);
         dragTile.style.pointerEvents = '';
@@ -458,7 +420,6 @@ document.addEventListener('DOMContentLoaded', () => {
           swapPositions(dragFromPos, toPos);
         }
       } else {
-        // treated as a simple tap — fall back to tap-to-select-then-swap
         handleTap(dragFromPos, dragTile);
       }
 
@@ -519,7 +480,6 @@ document.addEventListener('DOMContentLoaded', () => {
       spawnConfetti();
       celebrationEl.classList.add('puzzle-celebration-visible');
 
-      // reveal the name/mobile capture form with the final move count
       resultHeadingEl.textContent = `Wah! Aapne ${moveCount} moves mein solve kar diya! 🎉`;
       resultFormEl.classList.remove('puzzle-result-hidden');
       resultFormEl.reset();
@@ -532,7 +492,7 @@ document.addEventListener('DOMContentLoaded', () => {
       let choice;
       do {
         choice = PUZZLE_PHOTOS[Math.floor(Math.random() * PUZZLE_PHOTOS.length)];
-      } while (choice === currentPhoto); // avoid repeating the same photo twice in a row
+      } while (choice === currentPhoto);
       return choice;
     }
 
@@ -551,15 +511,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function submitScore(name, instagram, moves) {
       if (!PUZZLE_SHEET_WEBAPP_URL) {
-        console.warn('Puzzle: PUZZLE_SHEET_WEBAPP_URL is not set yet — score was not saved anywhere.');
+        console.warn('Puzzle: PUZZLE_SHEET_WEBAPP_URL is not set yet.');
         return;
       }
       try {
         await fetch(PUZZLE_SHEET_WEBAPP_URL, {
           method: 'POST',
-          mode: 'no-cors', // Apps Script web apps don't return CORS headers;
-                            // no-cors still delivers the request, we just can't read the response
-          headers: { 'Content-Type': 'text/plain' }, // avoids a CORS preflight
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain' },
           body: JSON.stringify({ name, instagram, moves }),
         });
       } catch (err) {
@@ -598,17 +557,14 @@ document.addEventListener('DOMContentLoaded', () => {
     termsBtn.addEventListener('click', openTerms);
     termsClose.addEventListener('click', closeTerms);
     termsModal.addEventListener('click', (e) => {
-      if (e.target === termsModal) closeTerms(); // click on the dark backdrop
+      if (e.target === termsModal) closeTerms();
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeTerms();
     });
   }
 
-  /* ---- Help & Feedback form ----
-     No backend yet, so this opens the user's email app pre-filled
-     with their message, addressed to apnasheikhpura50@gmail.com.
-     TODO: swap this for a real backend/form service once ready. */
+  /* ---- Help & Feedback form ---- */
   const feedbackForm = document.getElementById('feedbackForm');
   const formStatus = document.getElementById('formStatus');
 
@@ -626,9 +582,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `Name: ${name}\nContact: ${contact}\nType: ${type}\n\nMessage:\n${message}`
       );
 
-      // Gmail's web compose is far more reliable than mailto: — most people
-      // don't have a desktop mail client configured, so mailto: silently
-      // fails to open anything for them.
       const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=apnasheikhpura50@gmail.com&su=${subject}&body=${body}`;
       window.open(gmailComposeUrl, '_blank');
 
@@ -636,6 +589,7 @@ document.addEventListener('DOMContentLoaded', () => {
       feedbackForm.reset();
     });
   }
+
   /* ---- Tree Plantation Popup (1500 Ped Drive) ---- */
   const treePopup = document.getElementById('treePopup');
   const treePopupClose = document.getElementById('treePopupClose');
@@ -668,7 +622,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-    /* ---- Invitation Page: Countdown Timer ---- */
+
+  /* ---- Invitation Page: Countdown Timer ---- */
   const cdDays = document.getElementById('cdDays');
   const cdHours = document.getElementById('cdHours');
   const cdMinutes = document.getElementById('cdMinutes');
@@ -703,22 +658,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
-      /* ---- Mobile Navbar Scroll Indicator ---- */
+  }
+
+  /* ---- Mobile Navbar Scroll Indicator ---- */
   const navLinksContainer = document.getElementById('navLinks');
   const navbarElement = document.querySelector('.navbar');
 
   if (navLinksContainer && navbarElement) {
-    // Check karein ki user end tak scroll kar chuka hai ya nahi
     const checkNavScroll = () => {
-      // Agar screen badi hai (desktop), toh yeh logic mat chalao
       if (window.innerWidth > 860) {
         navbarElement.classList.remove('scrolled-end');
         return;
       }
 
       const maxScroll = navLinksContainer.scrollWidth - navLinksContainer.clientWidth;
-      
-      // Agar scroll bilkul zero hai, ya end tak pahuch gaya hai
+
       if (navLinksContainer.scrollLeft >= maxScroll - 10) {
         navbarElement.classList.add('scrolled-end');
       } else {
@@ -726,14 +680,119 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    // Jab bhi user swipe kare, check karo
     navLinksContainer.addEventListener('scroll', checkNavScroll);
-
-    // Jab window resize ho (mobile se pc), toh check karo
     window.addEventListener('resize', checkNavScroll);
-    
-    // Page load hone par ek baar check karo
     setTimeout(checkNavScroll, 500);
   }
+
+  /* ---- Help Centre: Official Details Modal (Only for DM, SP, SDM) ---- */
+  const officialCards = document.querySelectorAll('.official-card');
+  const officialModal = document.getElementById('officialModal');
+  const offTitle = document.getElementById('offTitle');
+  const offName = document.getElementById('offName');
+  const offPhoto = document.getElementById('offPhoto');
+  const offCallBtn = document.getElementById('offCallBtn');
+  const offYoutubeBtn = document.getElementById('offYoutubeBtn');
+  const officialModalClose = document.getElementById('officialModalClose');
+
+  if (officialCards.length && officialModal) {
+    const getLang = () => localStorage.getItem('siteLang') || 'hi';
+
+    officialCards.forEach(card => {
+      const openModal = () => {
+        const lang = getLang();
+
+        const title = lang === 'en'
+          ? (card.getAttribute('data-title-en') || card.getAttribute('data-title') || '')
+          : (card.getAttribute('data-title-hi') || card.getAttribute('data-title') || '');
+
+        const name = card.getAttribute('data-name') || '';
+        const phone = card.getAttribute('data-phone') || '';
+        const youtube = card.getAttribute('data-youtube') || '';
+        const photo = card.getAttribute('data-photo') || '';
+
+        offTitle.textContent = title;
+        offName.textContent = name;
+
+        if (offPhoto && photo) {
+          offPhoto.src = photo;
+          offPhoto.alt = `${name} — ${title}`;
+          offPhoto.style.display = '';
+        }
+
+        if (phone) {
+          offCallBtn.href = `tel:${phone}`;
+          const hiLabel = `<span>📞</span> कॉल करें: ${phone}`;
+          const enLabel = `<span>📞</span> Call ${phone}`;
+          offCallBtn.setAttribute('data-hi', hiLabel);
+          offCallBtn.setAttribute('data-en', enLabel);
+          offCallBtn.innerHTML = lang === 'en' ? enLabel : hiLabel;
+        }
+
+        if (youtube && youtube !== '' && youtube !== '#') {
+          offYoutubeBtn.href = youtube;
+          offYoutubeBtn.style.display = 'inline-flex';
+        } else {
+          offYoutubeBtn.style.display = 'none';
+        }
+
+        officialModal.classList.add('modal-visible');
+      };
+
+      card.addEventListener('click', openModal);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal();
+        }
+      });
+    });
+
+    const closeOfficialModal = () => {
+      officialModal.classList.remove('modal-visible');
+    };
+
+    officialModalClose.addEventListener('click', closeOfficialModal);
+
+    officialModal.addEventListener('click', (e) => {
+      if (e.target === officialModal) closeOfficialModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && officialModal.classList.contains('modal-visible')) {
+        closeOfficialModal();
+      }
+    });
   }
+
+  /* ---- Language Toggle (Hindi / English) ---- */
+  const langSwitch = document.getElementById('langSwitch');
+  const langText = document.getElementById('langText');
+
+  if (langSwitch && langText) {
+    let currentLang = localStorage.getItem('siteLang') || 'hi';
+
+    const applyLanguage = (lang) => {
+      document.querySelectorAll('[data-en]').forEach(el => {
+        if (lang === 'en') {
+          el.innerHTML = el.getAttribute('data-en');
+        } else {
+          el.innerHTML = el.getAttribute('data-hi');
+        }
+      });
+
+      langText.textContent = lang === 'hi' ? 'EN' : 'हिंदी';
+
+      localStorage.setItem('siteLang', lang);
+      currentLang = lang;
+    };
+
+    langSwitch.addEventListener('click', () => {
+      const newLang = currentLang === 'hi' ? 'en' : 'hi';
+      applyLanguage(newLang);
+    });
+
+    applyLanguage(currentLang);
+  }
+
 });
